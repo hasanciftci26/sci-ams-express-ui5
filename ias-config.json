@@ -6,10 +6,10 @@
     },
     "oauth2-configuration": {
         "redirect-uris": [
-            "https://*sci-ams-express-approuter.cfapps.us10-001.hana.ondemand.com/login/callback?authType=ias"
+            "https://*sci-ams-express-approuter.cfapps.eu10-005.hana.ondemand.com/login/callback?authType=ias"
         ],
         "post-logout-redirect-uris": [
-            "https://*sci-ams-express-approuter.cfapps.us10-001.hana.ondemand.com/**"
+            "https://*sci-ams-express-approuter.cfapps.eu10-005.hana.ondemand.com/**"
         ]
     }
 }
