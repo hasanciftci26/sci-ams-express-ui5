@@ -1,8 +1,9 @@
-import { AMS_AUTHORIZATIONS, AuthorizationManagementService, IdentityServiceAuthProvider } from "@sap/ams";
+import { AMS_AUTHORIZATIONS, AuthorizationManagementService, IdentityServiceAuthProvider, PRINCIPAL_PROPAGATION_FLOW, TECHNICAL_USER_FLOW } from "@sap/ams";
 import Identity from "./Identity.js";
 import type { RequestHandler } from "express";
 import { SECURITY_CONTEXT } from "@sap/xssec";
 import { readFileSync } from "node:fs";
+import ExternalAPI from "./ExternalAPI.js";
 
 export default class Authorization {
     private static ams?: AuthorizationManagementService;
@@ -106,7 +107,9 @@ export default class Authorization {
      */
     private static getAuthProvider() {
         if (!this.authProvider) {
-            this.authProvider = new IdentityServiceAuthProvider(this.getAMS());
+            this.authProvider = new IdentityServiceAuthProvider(this.getAMS())
+                .withApiMapper(ExternalAPI.mapTechnicalUserApi, TECHNICAL_USER_FLOW)
+                .withApiMapper(ExternalAPI.mapPrincipalPropagationApi, PRINCIPAL_PROPAGATION_FLOW);
         }
 
         return this.authProvider;

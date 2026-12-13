@@ -1,9 +1,29 @@
 {
+    "name": "sci-ams-express-ui5-ias",
+    "display-name": "SCI AMS Express.js SAPUI5 Sample Instance",
     "authorization": {
         "enabled": true,
         "value-help-url": "",
         "value-help-api-name": ""
     },
+    "provided-apis": [
+        {
+            "name": "employee-api-readonly",
+            "description": "Grants read access on employee related APIs."
+        },
+        {
+            "name": "department-api-readonly",
+            "description": "Grants read access on department related APIs."
+        },
+        {
+            "name": "employee-api-admin",
+            "description": "Grants full access on employee related APIs."
+        },
+        {
+            "name": "department-api-admin",
+            "description": "Grants full access on department related APIs."
+        }                
+    ],
     "oauth2-configuration": {
         "redirect-uris": [
             "https://*sci-ams-express-approuter.cfapps.eu10-005.hana.ondemand.com/login/callback?authType=ias"
