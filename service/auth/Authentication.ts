@@ -44,6 +44,10 @@ export default class Authentication {
                 return res.sendStatus(401);
             }
 
+            if (username === "technical-user" && !api) {
+                throw new Error("api is required for technical-user");
+            }
+
             req[SECURITY_CONTEXT] = Identity.getMockedSecurityContext(username, api);
             return next();
         }
