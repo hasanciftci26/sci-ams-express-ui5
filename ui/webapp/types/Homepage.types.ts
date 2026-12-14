@@ -7,9 +7,17 @@ export type Employee = {
     departmentID: string;
 };
 
+export type EmployeeListData = Employee & {
+    requestedBy: string;
+};
+
 export type Department = {
     departmentID: string;
     name: string;
+};
+
+export type DepartmentListData = Department & {
+    requestedBy: string;
 };
 
 export type EmployeeAddress = {
@@ -23,6 +31,10 @@ export type EmployeeAddress = {
     additionalAddressLine: string | null;
 };
 
+export type EmployeeAddressListData = EmployeeAddress & {
+    requestedBy: string;
+};
+
 export type EmployeeAddressInitialData = {
     employeeID: string;
     employeeName: string;
@@ -32,7 +44,7 @@ export type EmployeeAddressInitialData = {
     postalCode: string | null;
     street: string | null;
     houseNumber: string | null;
-    additionalAddressLine: string | null;    
+    additionalAddressLine: string | null;
 };
 
 export type EmployeeAddressFinalData = {
@@ -44,7 +56,7 @@ export type EmployeeAddressFinalData = {
     postalCode: string;
     street: string;
     houseNumber: string;
-    additionalAddressLine: string | null;    
+    additionalAddressLine: string | null;
 };
 
 export type EmployeeAddressCreate = Omit<EmployeeAddress, "employeeID">;

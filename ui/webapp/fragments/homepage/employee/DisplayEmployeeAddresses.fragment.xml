@@ -122,6 +122,15 @@
                             />
                         </table:template>
                     </table:Column>
+
+                    <table:Column>
+                        <table:label>
+                            <Label text="Requested By" />
+                        </table:label>
+                        <table:template>
+                            <Text text="{employeeAddresses>requestedBy}" />
+                        </table:template>
+                    </table:Column>
                 </table:columns>
 
                 <table:rowMode>

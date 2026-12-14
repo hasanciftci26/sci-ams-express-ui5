@@ -11,11 +11,14 @@ import SimpleFormValidator from "sci/ams/express/lib/core/SimpleFormValidator";
 import { Nullable } from "sci/ams/express/types/Global.types";
 import {
     Department,
+    DepartmentListData,
     Employee,
     EmployeeAddress,
     EmployeeAddressCreate,
     EmployeeAddressFinalData,
-    EmployeeAddressInitialData
+    EmployeeAddressInitialData,
+    EmployeeAddressListData,
+    EmployeeListData
 } from "sci/ams/express/types/Homepage.types";
 
 /**
@@ -483,7 +486,7 @@ export default class Homepage extends BaseController {
 
         try {
             const http = new HttpClient();
-            const employees = await http.get<Employee[]>("/employee");
+            const employees = await http.get<EmployeeListData[]>("/employee");
 
             this.json.createAndSetModel(this.getCurrentView(), "employees", employees);
         } catch (error) {
@@ -508,7 +511,7 @@ export default class Homepage extends BaseController {
 
         try {
             const http = new HttpClient();
-            const departments = await http.get<Department[]>("/department");
+            const departments = await http.get<DepartmentListData[]>("/department");
 
             messageStrip.setVisible(false);
             this.json.createAndSetModel(this.getCurrentView(), "departments", departments);
@@ -535,7 +538,7 @@ export default class Homepage extends BaseController {
 
         try {
             const http = new HttpClient();
-            const employeeAddresses = await http.get<EmployeeAddress[]>(`/employee/${this.selectedEmployeeID}/address`);
+            const employeeAddresses = await http.get<EmployeeAddressListData[]>(`/employee/${this.selectedEmployeeID}/address`);
 
             this.json.setModelData("employeeAddresses", employeeAddresses);
         } catch (error) {
@@ -560,7 +563,10 @@ export default class Homepage extends BaseController {
             return;
         }
 
-        return (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as Employee;
+        const tableData = (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as EmployeeListData;
+        const { requestedBy, ...employee } = tableData;
+
+        return employee as Employee;
     }
 
     private getSelectedDepartmentData() {
@@ -571,7 +577,10 @@ export default class Homepage extends BaseController {
             return;
         }
 
-        return (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as Department;
+        const tableData = (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as DepartmentListData;
+        const { requestedBy, ...department } = tableData;
+
+        return department as Department;
     }
 
     private getSelectedEmployeeAddressData() {
@@ -582,7 +591,10 @@ export default class Homepage extends BaseController {
             return;
         }
 
-        return (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as EmployeeAddress;
+        const tableData = (table.getContextByIndex(selectedIndices[0] as number) as Context).getObject() as EmployeeAddressListData;
+        const { requestedBy, ...employeeAddress } = tableData;
+
+        return employeeAddress as EmployeeAddress;
     }
 
     private createEmployeeModel(data: Nullable<Employee>) {

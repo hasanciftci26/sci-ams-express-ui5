@@ -131,6 +131,17 @@
                                             />
                                         </table:template>
                                     </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Requested By" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text
+                                                text="{employees>requestedBy}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
                                 </table:columns>
 
                                 <table:rowMode>
@@ -200,6 +211,17 @@
                                         </table:label>
                                         <table:template>
                                             <Text text="{departments>name}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <table:label>
+                                            <Label text="Requested By" />
+                                        </table:label>
+                                        <table:template>
+                                            <Text
+                                                text="{departments>requestedBy}"
+                                            />
                                         </table:template>
                                     </table:Column>
                                 </table:columns>
