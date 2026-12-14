@@ -22,9 +22,12 @@
         {
             "name": "department-api-admin",
             "description": "Grants full access on department related APIs."
-        }                
+        }
     ],
     "oauth2-configuration": {
+        "token-policy": {
+            "access-token-format": "jwt"
+        },
         "redirect-uris": [
             "https://*sci-ams-express-approuter.cfapps.eu10-005.hana.ondemand.com/login/callback?authType=ias"
         ],
