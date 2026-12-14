@@ -6,6 +6,7 @@ import type CustomError from "../core/CustomError.js";
 import { AMS_AUTHORIZATIONS } from "@sap/ams";
 import AuthorizationConditionTranslator from "../auth/AuthorizationConditionTranslator.js";
 import EmployeeAddressSchema from "../schema/EmployeeAddressSchema.js";
+import JwtTokenUtil from "../auth/JwtTokenUtil.js";
 
 export default class EmployeeHandler {
     private readonly service: EmployeeService;
@@ -24,9 +25,10 @@ export default class EmployeeHandler {
         try {
             const employee = this.service.getEmployee(req.params.employeeId);
             const decision = req[AMS_AUTHORIZATIONS].checkPrivilege("read", "Employees", { countryCode: employee.countryCode });
+            const requestedBy = JwtTokenUtil.getEmail(req);
 
             if (decision.isGranted()) {
-                return res.json(employee);
+                return res.json({ ...employee, requestedBy });
             }
 
             return res.sendStatus(403);
@@ -45,9 +47,11 @@ export default class EmployeeHandler {
      */
     public getAllEmployees: RequestHandler = (req, res) => {
         const decision = req[AMS_AUTHORIZATIONS].checkPrivilege("read", "Employees");
+        const requestedBy = JwtTokenUtil.getEmail(req);
 
         if (decision.isGranted()) {
-            return res.json(this.service.getAllEmployees());
+            const employees = this.service.getAllEmployees();
+            return res.json(employees.map(employee => ({ ...employee, requestedBy })));
         }
 
         const refToFieldMap = new Map<string, string>([
@@ -56,8 +60,9 @@ export default class EmployeeHandler {
 
         const translator = new AuthorizationConditionTranslator(decision, refToFieldMap);
         const expression = translator.toSql();
+        const employees = this.service.getEmployeesByExpression(expression);
 
-        return res.json(this.service.getEmployeesByExpression(expression));
+        return res.json(employees.map(employee => ({ ...employee, requestedBy })));
     };
 
     /**
@@ -189,13 +194,14 @@ export default class EmployeeHandler {
         try {
             const employee = this.service.getEmployee(req.params.employeeId);
             const decision = req[AMS_AUTHORIZATIONS].checkPrivilege("read", "Employees", { countryCode: employee.countryCode });
+            const requestedBy = JwtTokenUtil.getEmail(req);
 
             if (!decision.isGranted()) {
                 return res.sendStatus(403);
             }
 
             const address = this.service.getEmployeeAddress(req.params.employeeId, req.params.addressId);
-            return res.json(address);
+            return res.json({ ...address, requestedBy });
         } catch (error) {
             return res.status((error as CustomError).status).json({
                 message: (error as CustomError).message
@@ -213,13 +219,14 @@ export default class EmployeeHandler {
         try {
             const employee = this.service.getEmployee(req.params.employeeId);
             const decision = req[AMS_AUTHORIZATIONS].checkPrivilege("read", "Employees", { countryCode: employee.countryCode });
+            const requestedBy = JwtTokenUtil.getEmail(req);
 
             if (!decision.isGranted()) {
                 return res.sendStatus(403);
             }
 
             const addresses = this.service.getAllEmployeeAddresses(req.params.employeeId);
-            return res.json(addresses);
+            return res.json(addresses.map(address => ({ ...address, requestedBy })));
         } catch (error) {
             return res.status((error as CustomError).status).json({
                 message: (error as CustomError).message

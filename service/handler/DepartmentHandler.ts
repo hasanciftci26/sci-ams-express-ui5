@@ -3,6 +3,7 @@ import type { RequestHandler } from "express";
 import DepartmentService from "../core/DepartmentService.js";
 import DepartmentSchema from "../schema/DepartmentSchema.js";
 import type CustomError from "../core/CustomError.js";
+import JwtTokenUtil from "../auth/JwtTokenUtil.js";
 
 export default class DepartmentHandler {
     private readonly service: DepartmentService;
@@ -17,8 +18,11 @@ export default class DepartmentHandler {
      *
      * @see {@link https://github.com/hasanciftci26/sci-ams-express-ui5/blob/main/service/docs/authorization/DepartmentAuthorization.md#read-authorization | Read Authorization}
      */
-    public getAllDepartments: RequestHandler = (_req, res) => {
-        return res.json(this.service.getAllDepartments());
+    public getAllDepartments: RequestHandler = (req, res) => {
+        const departments = this.service.getAllDepartments();
+        const requestedBy = JwtTokenUtil.getEmail(req);
+        
+        return res.json(departments.map(department => ({ ...department, requestedBy })));
     };
 
     /**
@@ -30,7 +34,9 @@ export default class DepartmentHandler {
     public getDepartment: RequestHandler<{ departmentId: string }> = (req, res) => {
         try {
             const department = this.service.getDepartment(req.params.departmentId);
-            return res.json(department);
+            const requestedBy = JwtTokenUtil.getEmail(req);
+
+            return res.json({ ...department, requestedBy });
         } catch (error) {
             return res.status((error as CustomError).status).json({
                 message: (error as CustomError).message

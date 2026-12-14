@@ -37,6 +37,7 @@ export default class Identity {
             app_tid: "default",
             scim_id: username,
             sub: username,
+            email: `${username}@test.local`,
             azp: "client_id",
             sap_id_type: "user",
             ias_apis: api ? [api] : []
